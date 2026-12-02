@@ -12,7 +12,7 @@
   no test suite; this plus `pnpm build` is the way to verify changes.
 - `pnpm fmt` — `nix fmt` (treefmt: biome, nixfmt, rumdl, statix, typos,
   actionlint, tombi, keep-sorted, deadnix). CI runs `nix fmt -- --ci`.
-- `pnpm new-artwork "Titel" image.jpg` / `pnpm new-exhibition "Titel" date` —
+- `pnpm new-artwork "Title" image.jpg` / `pnpm new-exhibition "Title" date` —
   content scaffolding; use these instead of hand-creating files.
 - `pnpm audit:site` — Lighthouse via Unlighthouse. Runs against the plain
   static build: Netlify Image CDN URLs 404 locally, so performance scores

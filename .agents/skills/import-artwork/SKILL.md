@@ -34,6 +34,7 @@ Per artwork:
    This slugifies the German title and creates `src/assets/artworks/<slug>.jpg`
    - `src/content/artworks/<slug>.json` with a stub to fill in. If the target
    name already exists, the script fails — check for a duplicate import first.
+
 5. **Fill the JSON stub.** Mirror the shape of existing entries, e.g.
    `src/content/artworks/eisvogel.json`. Fields:
    - `size`: dimension strings as `"<h> × <w> cm"` with real `×` and spaces
@@ -50,11 +51,14 @@ Per artwork:
      "Commissioned work"), joint works ("Gemeinschaftswerk mit X" /
      "Joint work with X").
    - `featured`: `false` unless the user asks.
+
 6. **Fill gaps by asking the user once per batch** (not per field): unknown
    sizes/dates, availability, whether a support needs a new material.
    Defaults when the user doesn't answer: sketchbook page → `A5`,
    `pencil_notebook` (or `pastel_chalk_notebook`), `not_available`.
+
 7. **Validate:** `pnpm check` must pass with 0 errors.
+
 8. **Commit one per artwork** (jj only, never git), while all batch changes
    still sit in `@`:
 
@@ -65,6 +69,7 @@ Per artwork:
    Repeat for each artwork; the last one stays in `@` — just
    `jj describe -m '...'`. Lookup file changes (`materials*.json`) belong to
    the commit of the artwork that introduced the material. Do not push.
+
 9. **Report**: table of created artworks + every assumption and unanswered
    question (guessed size, availability, English title choice), so the user
    can amend.
